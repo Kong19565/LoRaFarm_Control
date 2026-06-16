@@ -102,10 +102,9 @@ body {
 @keyframes blink-seq {
   0%, 100% {
     opacity: 0.2;
-    transform: scale(0.85);
   }
   50% {
     opacity: 1;
-    transform: scale(1.25);
   }
 }
+
