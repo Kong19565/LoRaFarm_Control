@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0f172a;
+  --foreground: #ffffff;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: 'Kanit', sans-serif;
+  background-image: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%);
+  min-height: 100vh;
+}
+
+@theme {
+  --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+@layer components {
+  .device-wrapper {
+    @apply flex flex-col items-center gap-3 relative;
+  }
+
+  .device-label {
+    @apply bg-black/50 px-4 py-1 rounded-full text-[9px] font-bold text-green-400 border border-green-400/20 tracking-widest uppercase backdrop-blur-sm;
+  }
+
+  .device-screen {
+    @apply w-[320px] h-[480px] bg-white border-[10px] border-slate-900 rounded-[32px] overflow-hidden relative shadow-2xl text-slate-900;
+  }
+
+  .sos-btn {
+    @apply w-12 h-12 bg-red-500 border-4 border-red-900 rounded-full flex items-center justify-center font-black text-white cursor-pointer shadow-[0_4px_0_#991b1b,0_10px_20px_rgba(239,68,68,0.3)] transition-all z-10 text-[12px] select-none absolute top-1/2 -translate-y-1/2;
+  }
+
+  .sos-btn:active {
+    @apply shadow-none translate-y-[-46%];
+  }
+
+  .sos-btn.active {
+    animation: sos-flash 0.5s infinite alternate;
+  }
+}
+
+@keyframes sos-flash {
+  from {
+    background: #ef4444;
+    box-shadow: 0 8px 0 #991b1b, 0 0 20px #ef4444;
+  }
+  to {
+    background: #7f1d1d;
+    box-shadow: 0 8px 0 #450a0a, 0 0 40px #ef4444;
+  }
+}
+
+.pulse-blue {
+  animation: pulse-blue 2s infinite;
+}
+
+@keyframes pulse-blue {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(1.6); opacity: 0; }
+}
+
+.pulse-red {
+  animation: pulse-red 1s infinite alternate;
+}
+
+@keyframes pulse-red {
+  0% { filter: drop-shadow(0 0 5px #ef4444); transform: scale(1); }
+  100% { filter: drop-shadow(0 0 25px #ef4444); transform: scale(1.2); }
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.1);
+  border-radius: 10px;
+}
+
+.animate-flow {
+  stroke-dasharray: 12, 8;
+  animation: flow 1.2s linear infinite;
+}
+
+@keyframes flow {
+  from {
+    stroke-dashoffset: 20;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-blink-seq {
+  animation: blink-seq 1.4s infinite ease-in-out;
+}
+
+@keyframes blink-seq {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
